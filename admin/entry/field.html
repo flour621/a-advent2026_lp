@@ -1,0 +1,14 @@
+<!-- エントリー編集画面のカスタムフィールド
+     よくある質問（カテゴリー「よくある質問」）の回答を入力する欄。
+     質問文はエントリーのタイトルを使用します。 -->
+<h3 class="acms-admin-admin-title2">よくある質問</h3>
+<p class="acms-admin-m-0 acms-admin-mb-1">※カテゴリー「よくある質問」のエントリーで使用します。タイトルが「質問」、下記が「回答」としてトップページに表示されます。</p>
+<table class="adminTable acms-admin-table-admin-edit">
+  <tr>
+    <th><label for="input-faq_answer">回答</label></th>
+    <td>
+      <textarea name="faq_answer" id="input-faq_answer" rows="5" class="acms-admin-form-width-full">{faq_answer}</textarea>
+      <input type="hidden" name="field[]" value="faq_answer" />
+    </td>
+  </tr>
+</table>

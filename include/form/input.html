@@ -1,0 +1,132 @@
+<!-- お問い合わせフォーム：入力欄（フォームID: contact）
+     入力画面（トップページ）と、エラー時の再入力画面（/contact/）で共通利用 -->
+            <form class="c-form c-contact__panel" action="/contact/" method="post">
+              <div class="c-form__field">
+                <label class="c-form__label" for="contact-name">
+                  氏名
+                  <span class="c-form__badge -required">必須</span>
+                </label>
+                <input class="c-form__input"
+                       id="contact-name"
+                       type="text"
+                       name="name"
+                       value="{name}"
+                       autocomplete="name"
+                       placeholder="例）見本 花子"
+                       required />
+                <input type="hidden" name="field[]" value="name" />
+                <input type="hidden" name="name:v#required" />
+                <input type="hidden" name="name:c" value="KV" />
+                <!-- BEGIN name:validator#required -->
+                <p class="c-form__help" role="alert">氏名を入力してください。</p>
+                <!-- END name:validator#required -->
+              </div>
+
+              <div class="c-form__field">
+                <label class="c-form__label" for="contact-email">
+                  メールアドレス
+                  <span class="c-form__badge -required">必須</span>
+                </label>
+                <input class="c-form__input"
+                       id="contact-email"
+                       type="email"
+                       name="email"
+                       value="{email}"
+                       autocomplete="email"
+                       placeholder="例）hanako@example.com"
+                       aria-describedby="contact-email-help"
+                       required />
+                <input type="hidden" name="field[]" value="email" />
+                <input type="hidden" name="email:v#required" />
+                <input type="hidden" name="email:v#email" />
+                <input type="hidden" name="email:c" value="a" />
+                <p class="c-form__help" id="contact-email-help">半角英数字でご入力ください。</p>
+                <!-- BEGIN email:validator#required -->
+                <p class="c-form__help" role="alert">メールアドレスを入力してください。</p>
+                <!-- END email:validator#required -->
+                <!-- BEGIN email:validator#email -->
+                <p class="c-form__help" role="alert">メールアドレスの形式が正しくありません。</p>
+                <!-- END email:validator#email -->
+              </div>
+
+              <div class="c-form__field">
+                <label class="c-form__label" for="contact-type">
+                  お問い合わせ種別
+                  <span class="c-form__badge -required">必須</span>
+                </label>
+                <select class="c-form__select" id="contact-type" name="type" required>
+                  <option value="">選択してください</option>
+                  <option value="サービスについて" {type:selected#サービスについて}>サービスについて</option>
+                  <option value="お見積もりのご依頼" {type:selected#お見積もりのご依頼}>お見積もりのご依頼</option>
+                  <option value="採用について" {type:selected#採用について}>採用について</option>
+                  <option value="取材・メディア掲載について" {type:selected#取材・メディア掲載について}>取材・メディア掲載について</option>
+                  <option value="その他" {type:selected#その他}>その他</option>
+                </select>
+                <input type="hidden" name="field[]" value="type" />
+                <input type="hidden" name="type:v#required" />
+                <!-- BEGIN type:validator#required -->
+                <p class="c-form__help" role="alert">お問い合わせ種別を選択してください。</p>
+                <!-- END type:validator#required -->
+              </div>
+
+              <div class="c-form__field">
+                <label class="c-form__label" for="contact-message">
+                  お問い合わせ内容
+                  <span class="c-form__badge -required">必須</span>
+                </label>
+                <textarea class="c-form__textarea"
+                          id="contact-message"
+                          name="message"
+                          rows="8"
+                          placeholder="お問い合わせ内容をご入力ください"
+                          required>{message}</textarea>
+                <input type="hidden" name="field[]" value="message" />
+                <input type="hidden" name="message:v#required" />
+                <input type="hidden" name="message:c" value="KV" />
+                <!-- BEGIN message:validator#required -->
+                <p class="c-form__help" role="alert">お問い合わせ内容を入力してください。</p>
+                <!-- END message:validator#required -->
+              </div>
+
+              <fieldset class="c-form__field" aria-describedby="contact-source-help">
+                <legend class="c-form__label">
+                  弊社について知ったきっかけ
+                  <span class="c-form__badge">任意</span>
+                </legend>
+                <p class="c-form__help" id="contact-source-help">複数選択できます。</p>
+                <div class="c-form__options">
+                  <label class="c-form__option">
+                    <input class="c-form__checkbox" type="checkbox" name="source[]" value="検索エンジン" {source:checked#検索エンジン} />
+                    検索エンジン
+                  </label>
+                  <label class="c-form__option">
+                    <input class="c-form__checkbox" type="checkbox" name="source[]" value="SNS" {source:checked#SNS} />
+                    SNS
+                  </label>
+                  <label class="c-form__option">
+                    <input class="c-form__checkbox" type="checkbox" name="source[]" value="知人・取引先からの紹介" {source:checked#知人・取引先からの紹介} />
+                    知人・取引先からの紹介
+                  </label>
+                  <label class="c-form__option">
+                    <input class="c-form__checkbox" type="checkbox" name="source[]" value="展示会・セミナー" {source:checked#展示会・セミナー} />
+                    展示会・セミナー
+                  </label>
+                  <label class="c-form__option">
+                    <input class="c-form__checkbox" type="checkbox" name="source[]" value="Web広告" {source:checked#Web広告} />
+                    Web広告
+                  </label>
+                  <label class="c-form__option">
+                    <input class="c-form__checkbox" type="checkbox" name="source[]" value="その他" {source:checked#その他} />
+                    その他
+                  </label>
+                </div>
+                <input type="hidden" name="field[]" value="source" />
+              </fieldset>
+
+              <div class="c-form__actions">
+                <input type="hidden" name="id" value="contact" />
+                <input type="hidden" name="step" value="confirm" />
+                <input type="hidden" name="error" value="reapply" />
+                <button class="c-button -large" type="submit" name="ACMS_POST_Form_Confirm" value="confirm">入力内容を送信する</button>
+              </div>
+            </form>

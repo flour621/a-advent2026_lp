@@ -1,0 +1,15 @@
+<!-- よくある質問：カテゴリー「faq」のエントリーを一覧表示（モジュールID: faq_list）
+     質問 = エントリーのタイトル / 回答 = カスタムフィールド faq_answer -->
+<!-- BEGIN_MODULE Entry_Summary id="faq_list" -->
+          <div class="c-faq">
+            <!-- BEGIN unit:loop --><!-- BEGIN entry:loop -->
+            <details class="c-faq__item">
+              <summary class="c-faq__question">{title}</summary>
+              <p class="c-faq__answer">{faq_answer}[nl2br]</p>
+            </details>
+            <!-- END entry:loop --><!-- END unit:loop -->
+            <!-- BEGIN notFound -->
+            <p>現在、掲載しているよくある質問はありません。</p>
+            <!-- END notFound -->
+          </div>
+<!-- END_MODULE Entry_Summary -->

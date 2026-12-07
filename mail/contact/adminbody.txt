@@ -1,0 +1,21 @@
+Webサイトのお問い合わせフォームから、以下の内容で送信がありました。
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+受付日時：%{Y}年%{n}月%{j}日 %{H}:%{i}
+通番：{serialNumber}
+
+■氏名
+{name}
+
+■メールアドレス
+{email}
+
+■お問い合わせ種別
+{type}
+
+■お問い合わせ内容
+{message}[html_entity_decode]
+
+■弊社について知ったきっかけ
+<!-- BEGIN source:loop --><!-- BEGIN source:glue -->、<!-- END source:glue -->{source}<!-- END source:loop -->
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

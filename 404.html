@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+@include("/include/head.html")
+    <title>ページが見つかりません | サンプル株式会社【サンプルサイト】</title>
+  </head>
+  <body>
+@include("/include/header.html", {"logo_tag": "div", "nav_base": "/"})
+
+    <main id="main">
+      <div class="l-section">
+        <div class="l-container -narrow">
+          <div class="c-heading">
+            <span class="c-heading__en" aria-hidden="true">404</span>
+            <h1 class="c-heading__title">ページが見つかりません</h1>
+          </div>
+          <div class="c-text">
+            <p>指定されたページは存在しないか、移動した可能性があります。<br />お手数ですが、トップページからお探しください。</p>
+          </div>
+          <p class="c-contact__back">
+            <a class="c-button -large" href="/">トップへ戻る</a>
+          </p>
+        </div>
+      </div>
+    </main>
+
+@include("/include/footer.html", {"nav_base": "/"})
+  </body>
+</html>

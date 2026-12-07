@@ -1,40 +1,12 @@
 <!doctype html>
 <html lang="ja">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
-    <meta name="format-detection" content="telephone=no" />
-    <meta name="robots" content="noindex, nofollow" />
+@include("/include/head.html")
     <title>サンプル株式会社【サンプルサイト】</title>
     <meta name="description" content="このサイトは架空の企業「サンプル株式会社」のコーポレートサイトのサンプルです。実在の企業・団体とは関係ありません。" />
-    <link rel="stylesheet" href="/css/style.css" />
-    <script src="/js/main.js" defer></script>
   </head>
   <body>
-    <a class="c-skip-link" href="#main">本文へスキップ</a>
-
-    <header class="c-header">
-      <div class="l-container c-header__inner">
-        <h1 class="c-header__logo">
-          <a class="c-header__logo-link" href="/">
-            <img src="/images/logo.svg" width="40" height="40" alt="" />
-            <span>サンプル株式会社<span class="c-header__logo-sub">SAMPLE INC.</span></span>
-          </a>
-        </h1>
-        <button class="c-menu-button" type="button" popovertarget="global-nav">
-          <span class="c-menu-button__icon" aria-hidden="true"></span>
-          <span class="u-visually-hidden">メニュー</span>
-        </button>
-        <nav class="c-global-nav js-global-nav" id="global-nav" aria-label="メインメニュー" popover>
-          <ul class="c-global-nav__list" role="list">
-            <li><a class="c-global-nav__link" href="#about">私たちについて</a></li>
-            <li><a class="c-global-nav__link" href="#service">事業内容</a></li>
-            <li><a class="c-global-nav__link" href="#company">会社概要</a></li>
-            <li><a class="c-global-nav__link -cta" href="#contact">お問い合わせ</a></li>
-          </ul>
-        </nav>
-      </div>
-    </header>
+@include("/include/header.html", {"logo_tag": "h1", "nav_base": ""})
 
     <main id="main">
       <!-- ヒーロー -->
@@ -217,19 +189,7 @@
             <span class="c-heading__en" aria-hidden="true">FAQ</span>
             <h2 class="c-heading__title" id="faq-title">よくある質問</h2>
           </div>
-          <div class="c-faq">
-            <details class="c-faq__item">
-              <summary class="c-faq__question">小規模なWebサイトでも相談できますか？</summary>
-              <p class="c-faq__answer">はい、数ページ程度のWebサイトからご相談を承っています。ご予算や目的に合わせて、最適なプランをご提案します。</p>
-            </details>
-            <details class="c-faq__item">
-              <summary class="c-faq__question">制作期間はどのくらいかかりますか？</summary>
-              <p class="c-faq__answer">Webサイトの規模や内容によって異なりますが、一般的なコーポレートサイトの場合、ご依頼から公開まで2〜3か月程度が目安です。</p>
-            </details>
-            <details class="c-faq__item">
-              <summary class="c-faq__question">公開後の更新は自社で行えますか？</summary>
-              <p class="c-faq__answer">はい、CMSを導入することで、専門知識がなくてもお客さまご自身で更新いただけます。更新方法のレクチャーも行っています。</p>
-            </details>
+@include("/include/faq.html")
           </div>
         </div>
       </section>
@@ -242,128 +202,19 @@
             <h2 class="c-contact__title" id="contact-title">お問い合わせ</h2>
             <p class="c-contact__text">Webサイトの新規制作やリニューアル、運用に関するご相談を承っています。<br />内容を確認のうえ、担当者より3営業日以内にご連絡いたします。</p>
 
-            <!-- 送信処理は未実装 -->
-            <form class="c-form c-contact__panel" action="/contact/confirm/" method="post">
-              <div class="c-form__field">
-                <label class="c-form__label" for="contact-name">
-                  氏名
-                  <span class="c-form__badge -required">必須</span>
-                </label>
-                <input class="c-form__input"
-                       id="contact-name"
-                       type="text"
-                       name="name"
-                       autocomplete="name"
-                       placeholder="例）見本 花子"
-                       required />
-              </div>
-
-              <div class="c-form__field">
-                <label class="c-form__label" for="contact-email">
-                  メールアドレス
-                  <span class="c-form__badge -required">必須</span>
-                </label>
-                <input class="c-form__input"
-                       id="contact-email"
-                       type="email"
-                       name="email"
-                       autocomplete="email"
-                       placeholder="例）hanako@example.com"
-                       aria-describedby="contact-email-help"
-                       required />
-                <p class="c-form__help" id="contact-email-help">半角英数字でご入力ください。</p>
-              </div>
-
-              <div class="c-form__field">
-                <label class="c-form__label" for="contact-type">
-                  お問い合わせ種別
-                  <span class="c-form__badge -required">必須</span>
-                </label>
-                <select class="c-form__select" id="contact-type" name="type" required>
-                  <option value="">選択してください</option>
-                  <option value="service">サービスについて</option>
-                  <option value="estimate">お見積もりのご依頼</option>
-                  <option value="recruit">採用について</option>
-                  <option value="media">取材・メディア掲載について</option>
-                  <option value="other">その他</option>
-                </select>
-              </div>
-
-              <div class="c-form__field">
-                <label class="c-form__label" for="contact-message">
-                  お問い合わせ内容
-                  <span class="c-form__badge -required">必須</span>
-                </label>
-                <textarea class="c-form__textarea"
-                          id="contact-message"
-                          name="message"
-                          rows="8"
-                          placeholder="お問い合わせ内容をご入力ください"
-                          required></textarea>
-              </div>
-
-              <fieldset class="c-form__field" aria-describedby="contact-source-help">
-                <legend class="c-form__label">
-                  弊社について知ったきっかけ
-                  <span class="c-form__badge">任意</span>
-                </legend>
-                <p class="c-form__help" id="contact-source-help">複数選択できます。</p>
-                <div class="c-form__options">
-                  <label class="c-form__option">
-                    <input class="c-form__checkbox" type="checkbox" name="source[]" value="search" />
-                    検索エンジン
-                  </label>
-                  <label class="c-form__option">
-                    <input class="c-form__checkbox" type="checkbox" name="source[]" value="sns" />
-                    SNS
-                  </label>
-                  <label class="c-form__option">
-                    <input class="c-form__checkbox" type="checkbox" name="source[]" value="referral" />
-                    知人・取引先からの紹介
-                  </label>
-                  <label class="c-form__option">
-                    <input class="c-form__checkbox" type="checkbox" name="source[]" value="event" />
-                    展示会・セミナー
-                  </label>
-                  <label class="c-form__option">
-                    <input class="c-form__checkbox" type="checkbox" name="source[]" value="ad" />
-                    Web広告
-                  </label>
-                  <label class="c-form__option">
-                    <input class="c-form__checkbox" type="checkbox" name="source[]" value="other" />
-                    その他
-                  </label>
-                </div>
-              </fieldset>
-
-              <div class="c-form__actions">
-                <button class="c-button -large" type="submit">入力内容を送信する</button>
-              </div>
-            </form>
+<!-- BEGIN_MODULE Form -->
+<!-- BEGIN step -->
+@include("/include/form/input.html")
+<!-- END step -->
+<!-- BEGIN step#reapply -->
+@include("/include/form/input.html")
+<!-- END step#reapply -->
+<!-- END_MODULE Form -->
           </div>
         </div>
       </section>
     </main>
 
-    <footer class="c-footer">
-      <div class="l-container">
-        <div class="c-footer__inner">
-          <div>
-            <p class="c-footer__name">サンプル株式会社</p>
-            <address>〒000-0000 東京都サンプル区架空町1-2-3 ダミービル4F</address>
-          </div>
-          <ul class="c-footer__links" role="list">
-            <li><a class="c-footer__link" href="#about">私たちについて</a></li>
-            <li><a class="c-footer__link" href="#service">事業内容</a></li>
-            <li><a class="c-footer__link" href="#company">会社概要</a></li>
-            <li><a class="c-footer__link" href="#contact">お問い合わせ</a></li>
-          </ul>
-        </div>
-        <div class="c-footer__disclaimer">
-          <p>本サイトはWebサイト制作のサンプルです。記載されている会社名・住所・電話番号・人物名などはすべて架空のものです。</p>
-          <p class="c-footer__copyright"><small>© Sample Inc.</small></p>
-        </div>
-      </div>
-    </footer>
+@include("/include/footer.html", {"nav_base": ""})
   </body>
 </html>

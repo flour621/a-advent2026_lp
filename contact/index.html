@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+@include("/include/head.html")
+<!-- BEGIN_MODULE Form -->
+<!-- BEGIN step --><title>お問い合わせ | サンプル株式会社【サンプルサイト】</title><!-- END step -->
+<!-- BEGIN step#reapply --><title>お問い合わせ内容の修正 | サンプル株式会社【サンプルサイト】</title><!-- END step#reapply -->
+<!-- BEGIN step#confirm --><title>お問い合わせ内容の確認 | サンプル株式会社【サンプルサイト】</title><!-- END step#confirm -->
+<!-- BEGIN step#result --><title>送信完了 | サンプル株式会社【サンプルサイト】</title><!-- END step#result -->
+<!-- BEGIN step#forbidden --><title>エラー | サンプル株式会社【サンプルサイト】</title><!-- END step#forbidden -->
+<!-- BEGIN step#repeated --><title>送信済み | サンプル株式会社【サンプルサイト】</title><!-- END step#repeated -->
+<!-- END_MODULE Form -->
+  </head>
+  <body>
+@include("/include/header.html", {"logo_tag": "div", "nav_base": "/"})
+
+    <main id="main">
+      <div class="l-section">
+        <div class="l-container">
+          <div class="c-contact">
+            <span class="c-contact__en" aria-hidden="true">CONTACT</span>
+<!-- BEGIN_MODULE Form -->
+
+<!-- BEGIN step -->
+            <!-- 直接アクセス時：トップページのフォームへ案内 -->
+            <h1 class="c-contact__title">お問い合わせ</h1>
+            <div class="c-contact__panel -center">
+              <div class="c-text">
+                <p>お問い合わせは、トップページのお問い合わせフォームよりお送りください。</p>
+              </div>
+              <p class="c-contact__back">
+                <a class="c-button -large" href="/#contact">お問い合わせフォームへ</a>
+              </p>
+            </div>
+<!-- END step -->
+
+<!-- BEGIN step#reapply -->
+            <!-- 入力エラー時：再入力画面 -->
+            <h1 class="c-contact__title">お問い合わせ</h1>
+            <p class="c-contact__text">入力内容に誤りがあります。各項目のメッセージをご確認のうえ、再度ご入力ください。</p>
+@include("/include/form/input.html")
+<!-- END step#reapply -->
+
+<!-- BEGIN step#confirm -->
+            <!-- 確認画面 -->
+            <h1 class="c-contact__title">お問い合わせ内容の確認</h1>
+            <p class="c-contact__text">以下の内容でよろしければ「送信する」ボタンを押してください。<br />修正する場合は「戻る」ボタンを押してください。</p>
+
+            <form class="c-form c-contact__panel" action="/contact/" method="post">
+              <dl class="c-info-list">
+                <div class="c-info-list__row">
+                  <dt class="c-info-list__term">氏名</dt>
+                  <dd class="c-info-list__desc">{name}</dd>
+                </div>
+                <div class="c-info-list__row">
+                  <dt class="c-info-list__term">メールアドレス</dt>
+                  <dd class="c-info-list__desc">{email}</dd>
+                </div>
+                <div class="c-info-list__row">
+                  <dt class="c-info-list__term">お問い合わせ種別</dt>
+                  <dd class="c-info-list__desc">{type}</dd>
+                </div>
+                <div class="c-info-list__row">
+                  <dt class="c-info-list__term">お問い合わせ内容</dt>
+                  <dd class="c-info-list__desc">{message}[nl2br]</dd>
+                </div>
+                <div class="c-info-list__row">
+                  <dt class="c-info-list__term">弊社について知ったきっかけ</dt>
+                  <dd class="c-info-list__desc"><!-- BEGIN source:loop --><!-- BEGIN source:glue -->、<!-- END source:glue -->{source}<!-- END source:loop --></dd>
+                </div>
+              </dl>
+
+              <div class="c-form__actions">
+                <input type="hidden" name="To[]" value="{email}" />
+                <input type="hidden" name="AdminReply-To[]" value="{email}" />
+                <input type="hidden" name="id" value="contact" />
+                <input type="hidden" name="step" value="result" />
+                <input type="hidden" name="takeover" value="{takeover}" />
+                <button class="c-button -large -outline" type="submit" form="contact-back" name="ACMS_POST_Form_Chain" value="back">戻る</button>
+                <button class="c-button -large" type="submit" name="ACMS_POST_Form_Submit" value="submit">送信する</button>
+              </div>
+            </form>
+            <!-- 「戻る」用：入力内容を保持したままトップページのフォームへ戻す -->
+            <form id="contact-back" action="/#contact" method="post" hidden>
+              <input type="hidden" name="step" value="reapply" />
+              <input type="hidden" name="takeover" value="{takeover}" />
+            </form>
+<!-- END step#confirm -->
+
+<!-- BEGIN step#result -->
+            <!-- 完了画面 -->
+            <h1 class="c-contact__title">送信完了</h1>
+
+            <div class="c-contact__panel -center">
+              <div class="c-text">
+                <p class="c-contact__lead">お問い合わせありがとうございました。</p>
+                <p>お問い合わせ内容を受け付けました。<br />内容を確認のうえ、担当者より3営業日以内にご連絡いたします。</p>
+                <p>なお、ご入力いただいたメールアドレス宛に受付確認メールをお送りしています。<br />届いていない場合は、お手数ですが再度お問い合わせください。</p>
+              </div>
+              <p class="c-contact__back">
+                <a class="c-button -large" href="/">トップへ戻る</a>
+              </p>
+            </div>
+<!-- END step#result -->
+
+<!-- BEGIN step#forbidden -->
+            <h1 class="c-contact__title">送信できませんでした</h1>
+            <div class="c-contact__panel -center">
+              <div class="c-text">
+                <p>不正なアクセス、または有効期限切れのため処理を中断しました。<br />お手数ですが、はじめからやり直してください。</p>
+              </div>
+              <p class="c-contact__back">
+                <a class="c-button -large" href="/#contact">お問い合わせフォームへ</a>
+              </p>
+            </div>
+<!-- END step#forbidden -->
+
+<!-- BEGIN step#repeated -->
+            <h1 class="c-contact__title">送信済みです</h1>
+            <div class="c-contact__panel -center">
+              <div class="c-text">
+                <p>このお問い合わせはすでに送信されています。<br />送信内容は、ご入力いただいたメールアドレス宛の受付確認メールでご確認ください。</p>
+              </div>
+              <p class="c-contact__back">
+                <a class="c-button -large" href="/">トップへ戻る</a>
+              </p>
+            </div>
+<!-- END step#repeated -->
+
+<!-- END_MODULE Form -->
+          </div>
+        </div>
+      </div>
+    </main>
+
+@include("/include/footer.html", {"nav_base": "/"})
+  </body>
+</html>
