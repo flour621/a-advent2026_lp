@@ -1,0 +1,14 @@
+<!-- カテゴリー「faq」（よくある質問）のエントリーのみ、回答の入力欄を表示する -->
+<!-- BEGIN_IF [%{CCD}/eq/faq] -->
+<h2 class="acms-admin-admin-title2">よくある質問</h2>
+<p class="acms-admin-m-0 acms-admin-mb-1">質問文はエントリーの「タイトル」に入力してください。表示順はエントリー一覧の並び替え（表示順）で変更できます。</p>
+<table class="adminTable acms-admin-table-admin-edit">
+  <tr>
+    <th><label for="input-faq_answer">回答</label></th>
+    <td>
+      <textarea name="faq_answer" id="input-faq_answer" class="acms-admin-form-width-full acms-admin-form-auto-size" rows="5">{faq_answer}</textarea>
+      <input type="hidden" name="field[]" value="faq_answer" />
+    </td>
+  </tr>
+</table>
+<!-- END_IF -->

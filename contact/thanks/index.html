@@ -1,45 +1,17 @@
-<!doctype html>
-<html lang="ja">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
-    <meta name="format-detection" content="telephone=no" />
-    <meta name="robots" content="noindex, nofollow" />
-    <title>送信完了 | サンプル株式会社【サンプルサイト】</title>
-    <link rel="stylesheet" href="/css/style.css" />
-    <script src="/js/main.js" defer></script>
-  </head>
-  <body>
-    <a class="c-skip-link" href="#main">本文へスキップ</a>
+@extends("/_layouts/base.html")
 
-    <header class="c-header">
-      <div class="l-container c-header__inner">
-        <div class="c-header__logo">
-          <a class="c-header__logo-link" href="/">
-            <img src="/images/logo.svg" width="40" height="40" alt="" />
-            <span>サンプル株式会社<span class="c-header__logo-sub">SAMPLE INC.</span></span>
-          </a>
-        </div>
-        <button class="c-menu-button" type="button" popovertarget="global-nav">
-          <span class="c-menu-button__icon" aria-hidden="true"></span>
-          <span class="u-visually-hidden">メニュー</span>
-        </button>
-        <nav class="c-global-nav js-global-nav" id="global-nav" aria-label="メインメニュー" popover>
-          <ul class="c-global-nav__list" role="list">
-            <li><a class="c-global-nav__link" href="/#about">私たちについて</a></li>
-            <li><a class="c-global-nav__link" href="/#service">事業内容</a></li>
-            <li><a class="c-global-nav__link" href="/#company">会社概要</a></li>
-            <li><a class="c-global-nav__link -cta" href="/#contact">お問い合わせ</a></li>
-          </ul>
-        </nav>
-      </div>
-    </header>
+@section("head-title")
+<title>送信完了 | サンプル株式会社【サンプルサイト】</title>
+@endsection
 
+@section("main")
     <main id="main">
       <div class="l-section">
         <div class="l-container">
           <div class="c-contact">
             <span class="c-contact__en" aria-hidden="true">CONTACT</span>
+            <!-- BEGIN_MODULE Form -->
+            <!-- BEGIN step#result -->
             <h1 class="c-contact__title">送信完了</h1>
 
             <div class="c-contact__panel -center">
@@ -52,30 +24,46 @@
                 <a class="c-button -large" href="/">トップへ戻る</a>
               </p>
             </div>
+            <!-- END step#result -->
+
+            <!-- BEGIN step#repeated -->
+            <h1 class="c-contact__title">送信済みです</h1>
+            <div class="c-contact__panel -center">
+              <div class="c-text">
+                <p>このお問い合わせはすでに送信されています。<br />同じ内容が重複して送信されないよう、処理を中止しました。</p>
+              </div>
+              <p class="c-contact__back">
+                <a class="c-button -large" href="/">トップへ戻る</a>
+              </p>
+            </div>
+            <!-- END step#repeated -->
+
+            <!-- BEGIN step#forbidden -->
+            <h1 class="c-contact__title">送信できませんでした</h1>
+            <div class="c-contact__panel -center">
+              <div class="c-text">
+                <p>不正なアクセス、または有効期限切れのため送信できませんでした。<br />お手数ですが、はじめから入力し直してください。</p>
+              </div>
+              <p class="c-contact__back">
+                <a class="c-button -large" href="%{ROOT_BLOG_URL}#contact">お問い合わせフォームへ</a>
+              </p>
+            </div>
+            <!-- END step#forbidden -->
+
+            <!-- BEGIN step -->
+            <h1 class="c-contact__title">お問い合わせ</h1>
+            <div class="c-contact__panel -center">
+              <div class="c-text">
+                <p>お問い合わせは、トップページのお問い合わせフォームからご入力ください。</p>
+              </div>
+              <p class="c-contact__back">
+                <a class="c-button -large" href="%{ROOT_BLOG_URL}#contact">お問い合わせフォームへ</a>
+              </p>
+            </div>
+            <!-- END step -->
+            <!-- END_MODULE Form -->
           </div>
         </div>
       </div>
     </main>
-
-    <footer class="c-footer">
-      <div class="l-container">
-        <div class="c-footer__inner">
-          <div>
-            <p class="c-footer__name">サンプル株式会社</p>
-            <address>〒000-0000 東京都サンプル区架空町1-2-3 ダミービル4F</address>
-          </div>
-          <ul class="c-footer__links" role="list">
-            <li><a class="c-footer__link" href="/#about">私たちについて</a></li>
-            <li><a class="c-footer__link" href="/#service">事業内容</a></li>
-            <li><a class="c-footer__link" href="/#company">会社概要</a></li>
-            <li><a class="c-footer__link" href="/#contact">お問い合わせ</a></li>
-          </ul>
-        </div>
-        <div class="c-footer__disclaimer">
-          <p>本サイトはWebサイト制作のサンプルです。記載されている会社名・住所・電話番号・人物名などはすべて架空のものです。</p>
-          <p class="c-footer__copyright"><small>© Sample Inc.</small></p>
-        </div>
-      </div>
-    </footer>
-  </body>
-</html>
+@endsection

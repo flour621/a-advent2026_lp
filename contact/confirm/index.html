@@ -1,102 +1,94 @@
-<!doctype html>
-<html lang="ja">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
-    <meta name="format-detection" content="telephone=no" />
-    <meta name="robots" content="noindex, nofollow" />
-    <title>お問い合わせ内容の確認 | サンプル株式会社【サンプルサイト】</title>
-    <link rel="stylesheet" href="/css/style.css" />
-    <script src="/js/main.js" defer></script>
-  </head>
-  <body>
-    <a class="c-skip-link" href="#main">本文へスキップ</a>
+@extends("/_layouts/base.html")
 
-    <header class="c-header">
-      <div class="l-container c-header__inner">
-        <div class="c-header__logo">
-          <a class="c-header__logo-link" href="/">
-            <img src="/images/logo.svg" width="40" height="40" alt="" />
-            <span>サンプル株式会社<span class="c-header__logo-sub">SAMPLE INC.</span></span>
-          </a>
-        </div>
-        <button class="c-menu-button" type="button" popovertarget="global-nav">
-          <span class="c-menu-button__icon" aria-hidden="true"></span>
-          <span class="u-visually-hidden">メニュー</span>
-        </button>
-        <nav class="c-global-nav js-global-nav" id="global-nav" aria-label="メインメニュー" popover>
-          <ul class="c-global-nav__list" role="list">
-            <li><a class="c-global-nav__link" href="/#about">私たちについて</a></li>
-            <li><a class="c-global-nav__link" href="/#service">事業内容</a></li>
-            <li><a class="c-global-nav__link" href="/#company">会社概要</a></li>
-            <li><a class="c-global-nav__link -cta" href="/#contact">お問い合わせ</a></li>
-          </ul>
-        </nav>
-      </div>
-    </header>
+@section("head-title")
+<title>お問い合わせ内容の確認 | サンプル株式会社【サンプルサイト】</title>
+@endsection
 
+@section("main")
     <main id="main">
       <div class="l-section">
         <div class="l-container">
           <div class="c-contact">
             <span class="c-contact__en" aria-hidden="true">CONTACT</span>
+            <!-- BEGIN_MODULE Form -->
+            <!-- BEGIN step#confirm -->
             <h1 class="c-contact__title">お問い合わせ内容の確認</h1>
             <p class="c-contact__text">以下の内容でよろしければ「送信する」ボタンを押してください。<br />修正する場合は「戻る」ボタンを押してください。</p>
 
-            <!-- 送信処理は未実装 -->
-            <form class="c-form c-contact__panel" action="/contact/thanks/" method="post">
+            <div class="c-form c-contact__panel">
               <dl class="c-info-list">
                 <div class="c-info-list__row">
                   <dt class="c-info-list__term">氏名</dt>
-                  <dd class="c-info-list__desc">見本 花子</dd>
+                  <dd class="c-info-list__desc">{name}</dd>
                 </div>
                 <div class="c-info-list__row">
                   <dt class="c-info-list__term">メールアドレス</dt>
-                  <dd class="c-info-list__desc">hanako@example.com</dd>
+                  <dd class="c-info-list__desc">{email}</dd>
                 </div>
                 <div class="c-info-list__row">
                   <dt class="c-info-list__term">お問い合わせ種別</dt>
-                  <dd class="c-info-list__desc">サービスについて</dd>
+                  <dd class="c-info-list__desc">{type}</dd>
                 </div>
                 <div class="c-info-list__row">
                   <dt class="c-info-list__term">お問い合わせ内容</dt>
-                  <dd class="c-info-list__desc">コーポレートサイトのリニューアルを検討しています。<br />現在のサイトは公開から5年ほど経っており、スマートフォンでの表示にも課題があります。<br />一度ご相談させていただけますでしょうか。</dd>
+                  <dd class="c-info-list__desc">{message}[nl2br]</dd>
                 </div>
                 <div class="c-info-list__row">
                   <dt class="c-info-list__term">弊社について知ったきっかけ</dt>
-                  <dd class="c-info-list__desc">検索エンジン、知人・取引先からの紹介</dd>
+                  <dd class="c-info-list__desc"><!-- BEGIN source:loop --><!-- BEGIN source:glue -->、<!-- END source:glue -->{source}<!-- END source:loop --></dd>
                 </div>
               </dl>
 
               <div class="c-form__actions">
-                <a class="c-button -large -outline" href="/#contact">戻る</a>
-                <button class="c-button -large" type="submit">送信する</button>
+                <form action="%{ROOT_BLOG_URL}#contact" method="post">
+                  <input type="hidden" name="takeover" value="{takeover}" />
+                  <input type="hidden" name="step" value="reapply" />
+                  <button class="c-button -large -outline" type="submit" name="ACMS_POST_Form_Chain">戻る</button>
+                </form>
+                <form action="%{ROOT_BLOG_URL}contact/thanks/" method="post">
+                  <input type="hidden" name="takeover" value="{takeover}" />
+                  <input type="hidden" name="To[]" value="{email}" />
+                  <input type="hidden" name="AdminReply-To[]" value="{email}" />
+                  <input type="hidden" name="id" value="contact" />
+                  <input type="hidden" name="step" value="result" />
+                  <button class="c-button -large" type="submit" name="ACMS_POST_Form_Submit">送信する</button>
+                </form>
               </div>
-            </form>
+            </div>
+            <!-- END step#confirm -->
+
+            <!-- BEGIN step#reapply -->
+            <h1 class="c-contact__title">お問い合わせ</h1>
+            <p class="c-contact__text">入力内容に誤りがあります。各項目のメッセージをご確認のうえ、もう一度送信してください。</p>
+            @include("/include/form/input.html")
+            <!-- END step#reapply -->
+
+            <!-- BEGIN step#forbidden -->
+            <h1 class="c-contact__title">送信できませんでした</h1>
+            <div class="c-contact__panel -center">
+              <div class="c-text">
+                <p>不正なアクセス、または有効期限切れのため処理できませんでした。<br />お手数ですが、はじめから入力し直してください。</p>
+              </div>
+              <p class="c-contact__back">
+                <a class="c-button -large" href="%{ROOT_BLOG_URL}#contact">お問い合わせフォームへ</a>
+              </p>
+            </div>
+            <!-- END step#forbidden -->
+
+            <!-- BEGIN step -->
+            <h1 class="c-contact__title">お問い合わせ</h1>
+            <div class="c-contact__panel -center">
+              <div class="c-text">
+                <p>お問い合わせは、トップページのお問い合わせフォームからご入力ください。</p>
+              </div>
+              <p class="c-contact__back">
+                <a class="c-button -large" href="%{ROOT_BLOG_URL}#contact">お問い合わせフォームへ</a>
+              </p>
+            </div>
+            <!-- END step -->
+            <!-- END_MODULE Form -->
           </div>
         </div>
       </div>
     </main>
-
-    <footer class="c-footer">
-      <div class="l-container">
-        <div class="c-footer__inner">
-          <div>
-            <p class="c-footer__name">サンプル株式会社</p>
-            <address>〒000-0000 東京都サンプル区架空町1-2-3 ダミービル4F</address>
-          </div>
-          <ul class="c-footer__links" role="list">
-            <li><a class="c-footer__link" href="/#about">私たちについて</a></li>
-            <li><a class="c-footer__link" href="/#service">事業内容</a></li>
-            <li><a class="c-footer__link" href="/#company">会社概要</a></li>
-            <li><a class="c-footer__link" href="/#contact">お問い合わせ</a></li>
-          </ul>
-        </div>
-        <div class="c-footer__disclaimer">
-          <p>本サイトはWebサイト制作のサンプルです。記載されている会社名・住所・電話番号・人物名などはすべて架空のものです。</p>
-          <p class="c-footer__copyright"><small>© Sample Inc.</small></p>
-        </div>
-      </div>
-    </footer>
-  </body>
-</html>
+@endsection

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="robots" content="noindex, nofollow" />
+    @section("head-title")
+    <title>サンプル株式会社【サンプルサイト】</title>
+    @endsection
+    @include("/include/head.html")
+  </head>
+  <body>
+    <a class="c-skip-link" href="#main">本文へスキップ</a>
+
+    @section("header")
+    @include("/include/header.html", {"logo_tag": "div", "link_prefix": "/"})
+    @endsection
+
+    <!-- BEGIN_MODULE Touch_Login -->
+    <div class="l-container">
+      @include("/admin/action.html")
+    </div>
+    <!-- END_MODULE Touch_Login -->
+
+    @section("main")
+    @endsection
+
+    @section("footer")
+    @include("/include/footer.html", {"link_prefix": "/"})
+    @endsection
+  </body>
+</html>

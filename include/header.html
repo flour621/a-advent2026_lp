@@ -1,0 +1,22 @@
+<header class="c-header">
+  <div class="l-container c-header__inner">
+    <{{logo_tag}} class="c-header__logo">
+      <a class="c-header__logo-link" href="/">
+        <img src="/images/logo.svg" width="40" height="40" alt="" />
+        <span>サンプル株式会社<span class="c-header__logo-sub">SAMPLE INC.</span></span>
+      </a>
+    </{{logo_tag}}>
+    <button class="c-menu-button" type="button" popovertarget="global-nav">
+      <span class="c-menu-button__icon" aria-hidden="true"></span>
+      <span class="u-visually-hidden">メニュー</span>
+    </button>
+    <nav class="c-global-nav js-global-nav" id="global-nav" aria-label="メインメニュー" popover>
+      <ul class="c-global-nav__list" role="list">
+        <li><a class="c-global-nav__link" href="{{link_prefix}}#about">私たちについて</a></li>
+        <li><a class="c-global-nav__link" href="{{link_prefix}}#service">事業内容</a></li>
+        <li><a class="c-global-nav__link" href="{{link_prefix}}#company">会社概要</a></li>
+        <li><a class="c-global-nav__link -cta" href="{{link_prefix}}#contact">お問い合わせ</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
